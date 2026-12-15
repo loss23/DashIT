@@ -1,0 +1,13 @@
+{
+  // DashIT: one free Cloudflare Worker serves the site (public/) and the API (/api/*)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dashit",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-08-01",
+  "keep_vars": true,
+  "assets": { "directory": "./public" },
+  // The database is created on the first deploy
+  "d1_databases": [{ "binding": "DB", "database_name": "dashit", "migrations_dir": "migrations" }],
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+  // Set ADMIN_EMAILS (comma separated) in the Cloudflare dashboard under Settings > Variables
+}

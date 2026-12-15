@@ -1,0 +1,17 @@
+{
+  "name": "dashit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:auth": "esbuild server/auth-entry.js --bundle --format=esm --minify --outfile=public/firebase-auth.js",
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev",
+    "test": "node --test test/*.test.js",
+    "deploy": "wrangler deploy && wrangler d1 migrations apply DB --remote"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "firebase": "^13.5.1",
+    "miniflare": "^4.20260730.0",
+    "wrangler": "^4.173.1"
+  }
+}

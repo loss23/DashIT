@@ -16,14 +16,13 @@ migrations/        database tables
 test/              server tests: npm test
 ```
 
-## Go live
+## Set up
 
-1. In the [Firebase console](https://console.firebase.google.com), create a project named DashIT on the free Spark plan.
-2. Under **Authentication > Sign-in method**, turn on **Email/Password** and **Google**.
-3. Under **Project settings > Your apps**, add a web app and copy its config into `public/config.js`.
-4. Run `npm install`, then `npx wrangler login`, then `npm run deploy`. The first deploy creates the database.
-5. Under **Authentication > Settings > Authorized domains** in Firebase, add `loss23.github.io` and the Worker's address.
-6. In the Cloudflare dashboard, open **Workers > dashit > Settings > Variables** and add `ADMIN_EMAILS` with your email. That turns on the Admin page for you.
+Already done: Firebase project `dashit-5e094`, Cloudflare Worker `dashit`, D1 database `dashit`, and the `ADMIN_EMAILS` variable that opens the Admin page (Cloudflare > Workers > dashit > Settings > Variables).
+
+In Firebase, **Authentication > Sign-in method** needs **Email/Password** and **Google** on, and **Authentication > Settings > Authorized domains** needs `loss23.github.io`.
+
+Changes to `public/` publish on their own. Changes to `server/`, `public/catalog.js` or `public/config.js` also need a Worker deploy: `npm install`, `npx wrangler login`, `npm run deploy`. Prices live in both places, so orders are refused until the Worker matches the site.
 
 ## Hosting
 

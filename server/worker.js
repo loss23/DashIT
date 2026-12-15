@@ -176,7 +176,7 @@ const cors = (req, res) => {
 export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
-    if (!pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
+    if (!pathname.startsWith('/api/')) return Response.redirect(PAGES + '/DashIT/', 302);
     if (req.method === 'OPTIONS') return cors(req, new Response(null, { status: 204 }));
     try { return cors(req, reply(await api(req, env, pathname.slice(5)))); }
     catch (e) {
